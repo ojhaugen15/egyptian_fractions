@@ -1,0 +1,16 @@
+` This fun recursive algorithm must be run with the *currentOutput* 'argument' as :0;
+` as it was written without a conditional to fill this part in in order to be more 
+` efficient. Something special about this algorithm is that it is the first time I have
+` made use of a feature that I fought hard to integrate into this PL: the atomic *y* function
+` when run on a list head returns the final item of the list, which is singly-linked!
+` (The rampant atomic *o* of course then joins singly-linked lists.)
+
+:egyptifyFraction inputNumerator inputDenominator currentOutput
+:i :areSame inputNumerator 1;
+::e :o currentOutput inputDenominator;
+:a nextPotential :addNumbers :u :y currentOutput;; 1;
+:a newNumerator :differenceNumbers :multiplyNumbers inputNumerator nextPotential; inputDenominator;
+:i :firstGreater 0 newNumerator;
+::a nextPotential :addNumbers nextPotential 1;
+::a newNumerator :differenceNumbers :multiplyNumbers inputNumerator nextPotential; inputDenominator;
+:e :egyptifyFraction newNumerator :multiplyNumbers inputDenominator nextPotential; :o currentOutput nextPotential;;
