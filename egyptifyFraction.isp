@@ -54,4 +54,5 @@ function getGCF (number1, number2, currentGreatest, searchMaximum) {
    return getGCF(number1, number2, currentGreatest, searchMaximum)
   }
  }
+ return getGCF(number1, number2, addNumbers(currentGreatest, 1), searchMaximum)
 }
