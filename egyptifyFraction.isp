@@ -14,3 +14,44 @@
 ::a nextPotential :addNumbers nextPotential 1;
 ::a newNumerator :differenceNumbers :multiplyNumbers inputNumerator nextPotential; inputDenominator;
 :e :egyptifyFraction newNumerator :multiplyNumbers inputDenominator nextPotential; :o currentOutput nextPotential;;
+
+`11/29: This morning a threw together a basic java script (b script) procedure that accomplishes the same,
+`in preparation to soon continue my research of and development of the isp script, which I have taken a break from
+`to develop my browser extensions gameBreak and languageBeast and my web-apps Fast-Cards.Com and Veditor.Net. . . 
+
+`Ran thus for 29/43: egyptianSequence(29, 43, 2, [])
+
+function egyptianSequence (numeratorNumber, denominatorNumber, unitDenominator, outputSequence) {
+ var numerator1 = 0
+ var numerator2 = 1
+ var savePrevious = 0
+ while (firstGreater(numerator2, numerator1)) {
+  numerator1 = multiplyNumbers(numeratorNumber, unitDenominator)
+  numerator2 = denominatorNumber
+  savePrevious = unitDenominator
+  unitDenominator = addNumbers(unitDenominator, 1)
+ }
+ outputSequence.push(savePrevious)
+ numeratorNumber = differenceNumbers(numerator1, numerator2)
+ denominatorNumber = multiplyNumbers(denominatorNumber, savePrevious)
+ commonFactor = getGCF(numeratorNumber, denominatorNumber, 1, roundDown(quotientNumbers(numeratorNumber, 2)))
+ numeratorNumber = quotientNumbers(numeratorNumber, commonFactor)
+ denominatorNumber = quotientNumbers(denominatorNumber, commonFactor)
+ if (areSame(numeratorNumber, 1)) {
+  outputSequence.push(denominatorNumber)
+  return outputSequence
+ }
+ return egyptianSequence(numeratorNumber, denominatorNumber, unitDenominator, outputSequence)
+}
+
+function getGCF (number1, number2, currentGreatest, searchMaximum) {
+ if (areSame(currentGreatest, searchMaximum)) {
+  return currentGreatest
+ }
+ currentGreatest = addNumbers(currentGreatest, 1)
+ if (evenlyDivisible(number1, currentGreatest)) {
+  if (evenlyDivisible(number2, currentGreatest)) {
+   return getGCF(number1, number2, currentGreatest, searchMaximum)
+  }
+ }
+}
